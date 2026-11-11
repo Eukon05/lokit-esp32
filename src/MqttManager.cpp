@@ -63,6 +63,12 @@ void MqttManager::callback(char* topic, byte* payload, unsigned int length) {
             if(strcmp(command, "KEEP_OPEN") == 0){
                 deviceStatus = DeviceStatus::KEEP_OPEN;
             }
+            else if(strcmp(command, "OPEN") == 0){
+                DeviceStatus temp = deviceStatus;
+                deviceStatus = DeviceStatus::OPEN;
+                vTaskDelay(3000 / portTICK_PERIOD_MS);
+                deviceStatus = temp;
+            }
             else if (strcmp(command, "KEEP_CLOSED") == 0){
                 deviceStatus = DeviceStatus::KEEP_CLOSED;
             }
