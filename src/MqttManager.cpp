@@ -115,6 +115,11 @@ void MqttManager::reconnect()
             Serial.print("failed, rc=");
             Serial.print(mqttClient.state());
 
+            if(deviceStatus == DeviceStatus::NOT_CONF || deviceStatus == DeviceStatus::IN_PROV){
+                Serial.println(" device configuration missing / in progress");
+                return;
+            }
+
             switch (mqttClient.state()){
                 case MQTT_CONNECT_BAD_CREDENTIALS: 
                 case MQTT_CONNECT_UNAUTHORIZED: {
@@ -144,6 +149,11 @@ void MqttManager::runLoop(void *parameter)
     unsigned long lastHeartbeatAt = 0;
 
     while (true) {
+        if(instance->deviceStatus == DeviceStatus::NOT_CONF || instance->deviceStatus == DeviceStatus::IN_PROV){
+            vTaskDelay(1000 / portTICK_PERIOD_MS);
+            continue;
+        }
+
         if (!instance->configured || !WiFi.isConnected()){
             if (instance->configured && !WiFi.isConnected()) {
                 instance->deviceStatus = DeviceStatus::NETWORK_ERR;
