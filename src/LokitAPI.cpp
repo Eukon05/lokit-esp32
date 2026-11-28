@@ -2,7 +2,7 @@
 #include <HTTPClient.h>
 #include <ArduinoJson.h>
 #define HTTP_PREFIX "http://"
-#define DECISION_PATH "/api/v1/decision?cardId="
+#define DECISION_PATH "/api/v1/decision"
 
 void LokitAPI::init(String serverName, int serverPort, String deviceToken) {
     serverPath = serverName;
@@ -20,18 +20,24 @@ void LokitAPI::init(String serverName, int serverPort, String deviceToken) {
 }
 
 DecisionOutcome LokitAPI::requestDecision(String cardUid) {
-    String reqAddr = serverPath + cardUid;
     HTTPClient http;
 
-    Serial.printf("Lokit API request: %s\n", reqAddr.c_str());
+    Serial.printf("Lokit API request: %s\n", serverPath.c_str());
 
-    if (!http.begin(reqAddr.c_str())) {
+    if (!http.begin(serverPath.c_str())) {
         return DecisionOutcome::CONN_ERR;
     }
 
     http.addHeader("Authorization", "Bearer " + deviceToken);
+    http.addHeader("Content-Type", "application/json");
 
-    int responseCode = http.GET();
+    JsonDocument requestBody;
+    requestBody["cardId"] = cardUid;
+
+    String requestBodyString;
+    serializeJson(requestBody, requestBodyString);
+
+    int responseCode = http.POST(requestBodyString.c_str());
 
     if (responseCode < 0) {
         http.end();
