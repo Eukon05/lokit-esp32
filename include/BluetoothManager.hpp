@@ -13,6 +13,7 @@
 #define LOKIT_TOKEN_CHARACTERISTIC_UUID "6d04e8d5-6c6d-4c29-bcd1-7f0d6c1bf6cb"
 #define LOKIT_SERVER_HTTP_PORT_CHARACTERISTIC_UUID "022968da-10a2-4f83-a8e7-d4b30454ff09"
 #define LOKIT_SERVER_MQTT_PORT_CHARACTERISTIC_UUID "570b646c-5944-47f5-8afc-9a0dc6499f2b"
+#define LOKIT_FAIL_MODE_CHARACTERISTIC_UUID "8ac578a7-6d51-49d2-a9a2-625630be756c"
 
 class BluetoothManager
 {
@@ -29,6 +30,7 @@ private:
 
     BLECharacteristic *bleServerHttpPortChar;
     BLECharacteristic *bleServerMqttPortChar;
+    BLECharacteristic *bleFailModeChar;
 
     BLEAdvertising *bleAdv;
 

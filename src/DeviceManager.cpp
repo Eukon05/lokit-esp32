@@ -18,6 +18,10 @@ DeviceManager::DeviceManager(Preferences* preferences){
 void DeviceManager::init(){
     Serial.println("Loading device config...");
     config->loadConfig();
+    servoManager->setFailMode(config->getFailMode());
+
+    Serial.print("Device operating in fail mode: ");
+    Serial.println(config->getFailMode());
 
     const bool wifiReady = config->isWifiReady();
     const bool lokitReady = config->isLokitReady();

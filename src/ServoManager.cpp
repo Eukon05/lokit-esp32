@@ -15,6 +15,12 @@ void ServoManager::runLoop(void *parameter){
                 instance->servoMotor.write(OPEN_ANGLE);
                 break;
             }
+            case DeviceStatus::NOT_CONF:
+            case DeviceStatus::IN_PROV:
+            case DeviceStatus::NETWORK_ERR: {
+                instance->servoMotor.write(instance->failMode == FAIL_SAFE ? OPEN_ANGLE : CLOSED_ANGLE);
+                break;
+            }
             default: {
                 instance->servoMotor.write(CLOSED_ANGLE);
                 break;
@@ -22,6 +28,10 @@ void ServoManager::runLoop(void *parameter){
         }
         vTaskDelay(10 / portTICK_PERIOD_MS);
     }
+}
+
+void ServoManager::setFailMode(int failMode){
+    this->failMode = failMode == FAIL_SAFE ? FAIL_SAFE : FAIL_SECURE;
 }
 
 void ServoManager::startLoop(){

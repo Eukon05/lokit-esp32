@@ -20,6 +20,10 @@ int DeviceConfig::getMqttPort() {
     return mqttPort;
 }
 
+int DeviceConfig::getFailMode() {
+    return failMode;
+}
+
 String DeviceConfig::getDeviceToken() {
     return deviceToken;
 }
@@ -37,6 +41,7 @@ void DeviceConfig::loadConfig() {
     httpPort = preferences->getInt(LOKIT_SERVER_HTTP_PORT_KEY, 80);
     mqttPort = preferences->getInt(LOKIT_SERVER_MQTT_PORT_KEY, 1883);
     deviceToken = preferences->getString(LOKIT_TOKEN_KEY, "");
+    failMode = preferences->getInt(READER_FAIL_MODE_KEY, FAIL_SECURE);
 }
 
 bool DeviceConfig::isWifiReady(){

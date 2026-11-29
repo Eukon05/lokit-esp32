@@ -3,6 +3,7 @@
 #include <Preferences.h>
 #include <PrefKeys.hpp>
 #include <DeviceStatus.hpp>
+#include <FailMode.hpp>
 
 class DeviceConfig {
     private:
@@ -14,6 +15,7 @@ class DeviceConfig {
         int httpPort;
         int mqttPort;
         String deviceToken;
+        int failMode;
     public:
         DeviceConfig(Preferences* preferences);
         String getWifiSsid();
@@ -21,6 +23,7 @@ class DeviceConfig {
         String getServerAddress();
         int getHttpPort();
         int getMqttPort();
+        int getFailMode();
         String getDeviceToken();
         DeviceStatus& getDeviceStatus();
         void setDeviceStatus(DeviceStatus status);
