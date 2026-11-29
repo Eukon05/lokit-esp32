@@ -43,15 +43,18 @@ void BluetoothManager::initBLE(){
         LOKIT_SERVER_MQTT_PORT_CHARACTERISTIC_UUID,
         BLECharacteristic::PROPERTY_READ | BLECharacteristic::PROPERTY_WRITE);
 
-    bleFailModeChar = bleLokitService->createCharacteristic(
-        LOKIT_FAIL_MODE_CHARACTERISTIC_UUID,
-        BLECharacteristic::PROPERTY_READ | BLECharacteristic::PROPERTY_WRITE);
-
     bleServerUrlChar->setValue("LOKIT SERVER URL HERE");
     bleTokenChar->setValue("LOKIT TOKEN HERE");
 
     bleServerHttpPortChar->setValue("LOKIT SERVER HTTP PORT HERE");
     bleServerMqttPortChar->setValue("LOKIT SERVER MQTT PORT HERE");
+
+    bleDeviceService = bleServer->createService(DEVICE_SERVICE_UUID);
+
+    bleFailModeChar = bleDeviceService->createCharacteristic(
+        DEVICE_FAIL_MODE_CHARACTERISTIC_UUID,
+        BLECharacteristic::PROPERTY_READ | BLECharacteristic::PROPERTY_WRITE);
+
     bleFailModeChar->setValue("FAIL MODE (0 or 1) HERE");
 
     bleServerUrlChar->setCallbacks(new PrefCallback(prefs, LOKIT_SERVER_KEY));
@@ -62,11 +65,13 @@ void BluetoothManager::initBLE(){
     bleFailModeChar->setCallbacks(new PrefCallback(prefs, READER_FAIL_MODE_KEY, true, true));
 
     bleLokitService->start();
+    bleDeviceService->start();
 
     bleAdv = BLEDevice::getAdvertising();
 
     bleAdv->addServiceUUID(WIFI_SERVICE_UUID);
     bleAdv->addServiceUUID(LOKIT_SERVICE_UUID);
+    bleAdv->addServiceUUID(DEVICE_SERVICE_UUID);
 
     bleAdv->setScanResponse(true);
     bleAdv->setMinPreferred(0x06);
