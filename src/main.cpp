@@ -63,7 +63,13 @@ void loop() {
   Serial.printf("Card detected: %s\n", uidString);
 
   Serial.println("Trying to get decision from server...");
+  auto start = millis();
   DecisionOutcome out = device->getLokitAPI()->requestDecision(uidString);
+  auto stop = millis();
+
+  Serial.print("Time to get decision from server: ");
+  Serial.print(stop - start);
+  Serial.print(" miliseconds\n");
 
   switch (out){
     case DecisionOutcome::ACCESS_OK: {
