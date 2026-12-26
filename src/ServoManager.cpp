@@ -15,8 +15,6 @@ void ServoManager::runLoop(void *parameter){
                 instance->servoMotor.write(OPEN_ANGLE);
                 break;
             }
-            case DeviceStatus::NOT_CONF:
-            case DeviceStatus::IN_PROV:
             case DeviceStatus::NETWORK_ERR: {
                 instance->servoMotor.write(instance->failMode == FAIL_SAFE ? OPEN_ANGLE : CLOSED_ANGLE);
                 break;

@@ -35,6 +35,11 @@ void MqttManager::init(String serverName, int serverPort, String clientPass)
 void MqttManager::callback(char* topic, byte* payload, unsigned int length) {
     // handle incoming command
     if(strcmp(topic, commandTopic.c_str()) == 0){
+
+        if(getTime() == 0){
+            Serial.println("Received remote command before time sync, skipping...");
+        }
+
         JsonDocument doc;
         DeserializationError error = deserializeJson(doc, payload, length);
 
