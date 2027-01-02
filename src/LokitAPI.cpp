@@ -39,7 +39,7 @@ DecisionOutcome LokitAPI::requestDecision(String cardUid) {
 
     int responseCode = http.POST(requestBodyString.c_str());
 
-    if (responseCode < 0) {
+    if (responseCode < 0 || responseCode == 502 || responseCode == 503 || responseCode == 504) {
         http.end();
         return DecisionOutcome::CONN_ERR;
     }
